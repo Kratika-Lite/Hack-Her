@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cyber Checklist</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#1b1a3a;--paper:#f4f1fb;--card:#fff;--acc:#d63a76;--ok:#17855a;--bad:#c93a32;--mute:#6d6a8a;--line:#dcd7ee}
+@media(prefers-color-scheme:dark){:root{--ink:#ece9ff;--paper:#14132b;--card:#1f1e3d;--acc:#ff6ca0;--ok:#4cd39a;--bad:#ff7a72;--mute:#a19fc4;--line:#37356a}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Trebuchet MS",Verdana,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:2px solid var(--ink)}
+h1{font-size:1.25rem;margin:0}main{max-width:760px;margin:0 auto;padding:20px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 22px}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+h2{font-size:1.05rem;margin:26px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--acc)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:6px;cursor:pointer}
+.row:hover{border-color:var(--acc)}.box{width:24px;height:24px;border:2px solid var(--ink);border-radius:6px;flex:none;display:grid;place-items:center;font-weight:700;color:#fff}
+.row.on .box{background:var(--ok);border-color:var(--ok)}.row.on .t{color:var(--mute);text-decoration:line-through}
+.n{color:var(--mute);min-width:26px}.soon{margin-left:auto;font-size:.75rem;color:var(--mute)}
+#lock{position:fixed;inset:0;background:var(--paper);display:grid;place-items:center;z-index:9;padding:20px}
+.lb{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:28px;max-width:360px;width:100%}
+input[type=password]{width:100%;padding:12px;border:2px solid var(--ink);border-radius:8px;font-size:1rem;background:var(--paper);color:var(--ink);margin:12px 0}
+button{font:inherit;padding:11px 18px;border:2px solid var(--ink);background:var(--acc);color:#fff;border-radius:8px;cursor:pointer;font-weight:700}
+button.g{background:transparent;color:var(--ink)}#err{color:var(--bad);min-height:1.4em;margin:0}
+#quiz{position:fixed;inset:0;background:rgba(10,8,30,.6);display:none;overflow:auto;z-index:8;padding:16px}
+.qb{background:var(--paper);max-width:680px;margin:0 auto;border-radius:12px;padding:22px;border:2px solid var(--ink)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}.q.miss{border-color:var(--bad)}
+.q p{margin:0 0 6px;font-weight:700}.q label{display:block;padding:5px 0;cursor:pointer}
+.res{padding:14px;border-radius:8px;margin:14px 0;font-weight:700}.res.p{background:var(--ok);color:#fff}.res.f{background:var(--bad);color:#fff}
+.sub{display:flex;gap:10px;flex-wrap:wrap}
+#scare{position:fixed;inset:0;background:#b00014;color:#fff;display:none;place-items:center;text-align:center;z-index:20;padding:20px}
+#scare .e{font-size:6rem;animation:sh .12s infinite}#scare h2{border:0;font-size:1.8rem}#scare button{background:#fff;color:#b00014;border-color:#fff}
+@keyframes sh{0%{transform:translate(6px,-4px) rotate(-4deg)}50%{transform:translate(-6px,4px) rotate(4deg)}100%{transform:translate(6px,-4px) rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){#scare .e{animation:none}}
+.hd{display:flex;gap:10px;align-items:center}.ak{font-size:.85rem;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)}button.ak{background:transparent}header{flex-wrap:wrap}iframe.skiptranslate{display:none!important}body{top:0!important}.qa{margin:6px 0}.qa b{color:var(--ok)}
+</style></head><body>
+<div id="lock"><div class="lb"><h1>Cyber Checklist</h1><p>Enter the password to open.</p>
+<input id="pw" type="password" placeholder="Password" autocomplete="off"><p id="err"></p><button onclick="unlock()">Open</button></div></div>
+<header><h1>Cyber Checklist</h1><div class="hd"><b id="score"></b><button class="g ak" onclick="openKey()">Answer key</button></div></header>
+<main><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><b>🌐 Language</b><select id="lang" class="ak notranslate" translate="no" onchange="setLang(this.value)" aria-label="Language"><option value="">English</option><option value="hi">हिन्दी (Hindi)</option><option value="bn">বাংলা (Bengali)</option><option value="mr">मराठी (Marathi)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="pa">ਪੰਜਾਬੀ (Punjabi)</option><option value="ta">தமிழ் (Tamil)</option><option value="te">తెలుగు (Telugu)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="ml">മലയാളം (Malayalam)</option><option value="ur">اردو (Urdu)</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select><small style="color:var(--mute)">Needs internet.</small></div><div id="pc"></div><div class="bar"><i id="pb"></i></div><input id="sq" type="search" placeholder="Search topics…" oninput="sq=this.value.toLowerCase();render()" style="width:100%;margin-bottom:6px;font:inherit;padding:9px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)"><div id="list"></div><p><button class="g ak" onclick="if(confirm('Reset all progress and marks?')){localStorage.clear();sessionStorage.clear();location.reload()}">Reset progress</button></p></main>
+<div id="scare"><div><div class="e" id="se"></div><h2 id="sh"></h2><p id="sp"></p><button id="sb" onclick="endScare()"></button></div></div>
+<div id="quiz"><div class="qb" id="qb"></div></div>
+<script>
+const SEC=[["1. Computer Fundamentals",["Introduction to Computers","Hardware and Software","Operating Systems","Files and File Systems","Command-Line Basics","Windows and Linux Fundamentals","Users, Accounts and Permissions","How Computers Communicate"]],
+["2. Introduction to Cybersecurity",["What Is Cybersecurity?","Importance of Cybersecurity","Types of Cybersecurity","Cybersecurity vs Ethical Hacking","CIA Triad (Confidentiality, Integrity, Availability)","Cybersecurity Terminology","Types of Cyber Threats","Cybersecurity Professionals and Their Roles"]],
+["3. Networking Fundamentals",["What Is a Computer Network?","Types of Networks (LAN, WAN, MAN)","IP Addresses","MAC Addresses","Public vs Private IP","Routers and Switches","DNS (Domain Name System)","DHCP","Ports and Protocols","HTTP and HTTPS","TCP and UDP","Firewalls — Basic Concepts"]],
+["4. Internet Fundamentals",["How the Internet Works","How Websites Work","Web Browsers","Domain Names","Web Servers","Client-Server Architecture","Cookies and Sessions","HTTPS and SSL/TLS Basics"]],
+["5. Basic Cyber Threats",["Malware","Viruses and Worms","Trojan Horses","Ransomware","Spyware","Phishing","Social Engineering","Password Attacks — Basic Concepts","Identity Theft","Data Breaches","Denial-of-Service (DoS) — Basic Concepts"]],
+["6. Security Fundamentals",["Authentication and Authorization","Password Security","Multi-Factor Authentication (MFA)","Encryption Basics","Hashing Basics","Digital Signatures — Introduction","Antivirus and Endpoint Protection","Backup and Recovery","Software Updates and Security Patches","Access Control","Privacy and Data Protection"]],
+["7. Linux Fundamentals",["Introduction to Linux","Linux Distributions","Introduction to Kali Linux","Linux Terminal","Basic Linux Commands","Linux Directory Structure","File Permissions","Package Management","Linux Users and Groups"]],
+["8. Cybersecurity Awareness and Ethics",["Cybersecurity Ethics","Responsible Disclosure","Legal Aspects of Cybersecurity","Online Privacy","Safe Browsing","Email Security","Wi-Fi Security Basics","Recognizing Suspicious Websites and Links"]]];
+// Each question: [question, CORRECT answer, wrong, wrong, wrong]. Add more topics by topic number.
+const Q={
+1:[["A computer is best described as…","An electronic machine that takes input, processes it and gives output","A machine that only plays music","A device that only stores paper files","A type of cable"],
+["Which is an INPUT device?","Keyboard","Monitor","Speaker","Printer"],
+["Which is an OUTPUT device?","Monitor","Mouse","Keyboard","Microphone"],
+["The 'brain' of the computer is the…","CPU","Mouse","Monitor","Charger"],
+["RAM is used for…","Temporary memory while programs run","Permanent photo storage only","Connecting to Wi-Fi","Cooling the computer"],
+["What happens to data in RAM when the computer is switched off?","It is lost","It is saved forever","It moves to the monitor","It goes to the internet"],
+["1 byte equals how many bits?","8","2","10","16"],
+["Computers understand data in the form of…","Binary (0s and 1s)","Hindi letters","Pictures only","Sounds only"],
+["Which of these is a type of computer?","Smartphone","Chair","Bicycle","Umbrella"],
+["Which one is permanent storage?","Hard disk / SSD","RAM","Keyboard","Mouse"]],
+2:[["Physical parts of a computer that you can touch are called…","Hardware","Software","Malware","Cloud"],
+["Programs and apps are called…","Software","Hardware","Motherboard","Ports"],
+["Which is hardware?","Motherboard","Chrome browser","Windows","Notepad"],
+["Which is software?","MS Word","Hard disk","Mouse","RAM stick"],
+["The main circuit board that connects all parts is the…","Motherboard","Monitor","Keyboard","Router"],
+["A GPU mainly handles…","Graphics and visuals","Typing","Battery charging","Wi-Fi passwords"],
+["Which is system software?","Operating system","Photo editing app","A game","Calculator app"],
+["Which is application software?","Web browser","Operating system","Device driver","Motherboard"],
+["A device driver is…","Software that lets the OS talk to hardware","A person who drives","A type of cable","A monitor"],
+["Which storage has no moving parts?","SSD","HDD","Both","Neither"]],
+3:[["An operating system (OS) is…","Software that manages hardware and runs programs","A type of keyboard","A website","A virus"],
+["Which is an operating system?","Linux","Chrome","Excel","Zoom"],
+["Which is a mobile OS?","Android","Ubuntu Server","macOS","Kali Linux"],
+["Which is NOT an operating system?","Microsoft Word","Windows","macOS","Linux"],
+["The core part of an OS is called the…","Kernel","Monitor","Cursor","Folder"],
+["Which OS is open-source and free?","Linux","Windows","macOS","iOS"],
+["Multitasking means…","Running many programs at the same time","Using many keyboards","Having many monitors","Typing fast"],
+["A GUI is…","A graphical interface with icons and windows","Commands typed on a black screen","A type of virus","A cable"],
+["Which OS is made by Apple for Mac computers?","macOS","Android","Ubuntu","Windows"],
+["Which job does the OS do?","Manages memory, files and devices","Manufactures chips","Sells domain names","Builds routers"]],
+4:[["A file system is…","The way the OS organises and stores files","A type of virus","A cable","A web server"],
+["Which extension is an image?",".jpg",".exe",".mp3",".txt"],
+["A .txt file contains…","Plain text","A video","Only programs","An image"],
+["Which extension is usually a program on Windows?",".exe",".png",".docx",".pdf"],
+["A folder is also called a…","Directory","Driver","Domain","Packet"],
+["Which file system is common on Windows?","NTFS","ext4","APFS","iCloud"],
+["Which file system is common on Linux?","ext4","NTFS","APFS","iCloud"],
+["When you delete a file to the Recycle Bin, it…","Can still be restored","Is destroyed forever instantly","Is sent to the internet","Is encrypted"],
+["A path like C:\\Users\\Docs\\notes.txt shows…","Where the file is located","The file's password","The Wi-Fi name","The file's virus status"],
+["A file extension tells us…","The type of file","The owner's age","The internet speed","The monitor size"]],
+9:[["Cybersecurity is the practice of…","Protecting computers, networks and data from attacks","Making computers faster","Designing websites","Repairing keyboards"],
+["Which is a cybersecurity goal?","Keeping data safe from unauthorised access","Making videos go viral","Increasing screen size","Selling gadgets"],
+["A cyber attack usually targets…","Systems, networks or data","Only furniture","Only paper files","Only electricity poles"],
+["Who can be a victim of cyber attacks?","Anyone — people, companies and governments","Only big companies","Only hackers","Only banks"],
+["Another name for cybersecurity is…","Information technology security","Kitchen safety","Road safety","Fire safety"],
+["Which is a basic cybersecurity habit?","Using strong passwords","Sharing your OTP with friends","Clicking every link","Using one password everywhere"],
+["The word 'cyber' relates to…","Computers and the internet","Cars","Cooking","Clothes"],
+["A cyber attack can cause…","Data theft and money loss","A cooler screen","Faster internet","Free electricity"],
+["What should you NEVER share with anyone?","Your OTP and passwords","A public news link","Your favourite colour","A meme"],
+["Cybersecurity mainly protects…","Devices, networks and data","Cars, roads and fuel","Books, pens and bags","Shops, shoes and bags"]],
+10:[["Why is cybersecurity important?","It protects personal and financial information","It makes games free","It removes the need for passwords","It speeds up Wi-Fi"],
+["A data breach can lead to…","Identity theft and money loss","Longer battery life","Better graphics","More storage"],
+["Online banking needs security because…","Money and account details can be stolen","Banks have no computers","The internet is slow","Apps are heavy"],
+["Weak security in a company can cause…","Loss of customer trust","Automatic profit","Free advertising","Fewer attacks"],
+["Why do hackers target personal data?","It can be sold or misused","It is heavy to carry","It is colourful","It heats the computer"],
+["Hospitals need cybersecurity because…","Patient records and devices must stay safe","They sell passwords","They have no internet","Doctors dislike computers"],
+["Cybersecurity is important for…","Everyone who uses the internet","Only programmers","Only teachers","Only gamers"],
+["Weak security can make a business…","Lose money and reputation","Gain more users","Get free servers","Become unhackable"],
+["What helps keep your social media safe?","A strong password and MFA","Sharing the password with friends","Using 123456","Ignoring login alerts"],
+["Which asset does cybersecurity protect?","Personal photos and documents","Only the keyboard","Only the mouse","Only the charger"]],
+11:[["Protecting a network from intruders is called…","Network security","Application security","Cloud security","Physical security"],
+["Securing software and apps from flaws is…","Application security","Network security","Cloud security","Home security"],
+["Securing data stored on online platforms is…","Cloud security","Road security","Application security","Hardware repair"],
+["Protecting laptops, phones and PCs is…","Endpoint security","Cloud security","Building security","Road security"],
+["Controlling who can read data is part of…","Information (data) security","Road safety","Sound control","Screen security"],
+["Training people to avoid scams is…","Security awareness","Hardware design","Cable testing","Typing speed"],
+["Which is a network security tool?","Firewall","Keyboard","Printer","Webcam"],
+["A locked server room is an example of…","Physical security","Cloud security","Application security","Email security"],
+["Protecting data on phones comes under…","Mobile / endpoint security","Weather safety","Fire safety","Food safety"],
+["Which type protects services like Google Drive?","Cloud security","Keyboard security","Printer security","Mouse security"]],
+12:[["Ethical hacking means…","Testing systems with permission to find weaknesses","Breaking into systems for money","Spreading viruses","Stealing passwords"],
+["Cybersecurity is the…","Overall protection of systems and data","Only hacking","Only coding","Only gaming"],
+["An ethical hacker needs…","Permission from the owner","No permission","A secret mask","A stolen password"],
+["Ethical hacking is a part of…","Cybersecurity","Cooking","Sports","Painting"],
+["Another name for an ethical hacker is…","White hat hacker","Black hat hacker","Grey cloud","Red thief"],
+["A black hat hacker…","Attacks systems illegally","Fixes systems legally","Teaches classes","Sells laptops"],
+["The goal of an ethical hacker is to…","Find and report weaknesses so they can be fixed","Steal data","Delete files","Annoy users"],
+["Which is legal?","Testing a system with written permission","Hacking a friend's account for fun","Selling stolen data","Spreading malware"],
+["Cybersecurity includes…","Defence, detection and response","Only attacking","Only deleting","Only buying PCs"],
+["Penetration testing is…","An authorised test attack to find weaknesses","A pen design test","A type of virus","A typing test"]],
+13:[["CIA in the CIA Triad stands for…","Confidentiality, Integrity, Availability","Computer, Internet, Access","Control, Inspect, Attack","Cable, Input, Antenna"],
+["Confidentiality means…","Only authorised people can see the data","Data is always online","Data is deleted daily","Everyone can edit data"],
+["Integrity means…","Data stays accurate and is not changed by unauthorised people","Data is hidden forever","Data is very big","Data is copied everywhere"],
+["Availability means…","Data and systems are accessible when needed","Data is secret","Data is only encrypted","Data is deleted"],
+["Which protects confidentiality?","Encryption","Loud speakers","A bigger monitor","A faster mouse"],
+["A DoS attack mainly harms…","Availability","Confidentiality","Integrity","Colour"],
+["Secretly changing your bank balance breaks…","Integrity","Speed","Brightness","Printing"],
+["Backups help mainly with…","Availability","Printing","Typing","Gaming"],
+["A hacker reading your private messages breaks…","Confidentiality","Availability","Hardware","Storage"],
+["How many parts are in the CIA Triad?","3","2","4","5"]],
+14:[["A vulnerability is…","A weakness in a system","A strong password","A type of keyboard","A backup"],
+["A threat is…","Something that can cause harm to a system","A safe update","A firewall","A cable"],
+["An exploit is…","A way of taking advantage of a vulnerability","A password manager","A software update","A router"],
+["Risk is…","The chance that a threat uses a vulnerability to cause harm","A guaranteed attack","A type of antivirus","A website"],
+["A patch is…","A software fix for a security problem","A virus","A hacker","A firewall"],
+["An attacker is also called a…","Threat actor","Moderator","Developer","Designer"],
+["Malware means…","Malicious software","Mail software","Main hardware","Memory warning"],
+["Encryption means…","Converting data into an unreadable form","Deleting data","Copying data","Printing data"],
+["Authentication means…","Proving who you are","Deleting an account","Speeding up Wi-Fi","Copying files"],
+["A zero-day is…","A flaw that has no fix yet","A holiday","A password rule","A backup type"]],
+15:[["Malware is…","Harmful software","A safe app","A hardware part","A website"],
+["Phishing is…","Tricking people with fake messages to steal information","Catching fish online","A type of cable","A speed test"],
+["Ransomware…","Locks your files and demands money","Speeds up your PC","Cleans viruses","Updates software"],
+["A DoS attack…","Floods a service so users cannot use it","Silently steals photos","Updates the OS","Encrypts backups"],
+["Social engineering targets…","Human trust and behaviour","Only cables","Only routers","Only printers"],
+["Spyware…","Secretly watches your activity","Protects your PC","Speeds up the internet","Fixes bugs"],
+["A Trojan pretends to be…","A useful or harmless program","A firewall","A router","A keyboard"],
+["A man-in-the-middle attack…","Secretly intercepts communication between two parties","Deletes the middle file","Fixes Wi-Fi","Updates apps"],
+["Which is an insider threat?","An employee misusing their access","A random power cut","A broken mouse","A slow laptop"],
+["Password guessing attacks try to…","Find your password by trying many options","Reset the router","Clean your screen","Increase RAM"]],
+16:[["A SOC analyst mainly…","Monitors systems for attacks","Designs logos","Sells computers","Repairs printers"],
+["A penetration tester…","Legally tests systems to find weaknesses","Writes novels","Sells phones","Paints walls"],
+["A security engineer…","Builds and maintains security systems","Only cooks","Only drives","Only draws"],
+["A CISO is…","The top security executive of a company","A type of virus","A keyboard","A router"],
+["A digital forensics expert…","Investigates cyber incidents and evidence","Designs games","Fixes monitors","Teaches typing"],
+["Incident responders…","Act quickly when an attack happens","Ignore attacks","Delete logs","Sell passwords"],
+["A malware analyst…","Studies how malicious software works","Builds routers","Designs keyboards","Sells antivirus"],
+["A security awareness trainer…","Teaches people to stay safe online","Fixes cables","Mines coins","Repairs phones"],
+["Which role looks for weaknesses before real attackers do?","Penetration tester","Cashier","Driver","Waiter"],
+["A bug bounty hunter…","Reports security flaws to companies for rewards","Catches insects","Writes ads","Repairs screens"]],
+17:[["A computer network is…","Connected devices that share data and resources","One lonely computer","A type of keyboard","A software bug"],
+["Which is a network device?","Router","Mouse","Speaker","Pen drive"],
+["Why are networks used?","To share files, internet and printers","To reduce screen size","To cool computers","To type faster"],
+["The biggest network in the world is…","The Internet","Your home Wi-Fi","A USB cable","A printer"],
+["Devices on a network are called…","Nodes","Folders","Keys","Pixels"],
+["Which connects without cables?","Wi-Fi","Ethernet","Fibre cable","Coaxial cable"],
+["Which cable is commonly used for a wired LAN?","Ethernet cable","HDMI cable","Power cable","Audio cable"],
+["Sharing one printer between computers needs…","A network","A bigger monitor","More RAM","A new keyboard"],
+["A network helps users to…","Communicate and share resources","Delete files faster","Brighten screens","Reduce storage"],
+["Which is an example of a network?","A school computer lab connected together","A single calculator","A pencil box","A lamp"]],
+18:[["LAN stands for…","Local Area Network","Large Area Network","Long Access Node","Linked Antenna Network"],
+["WAN stands for…","Wide Area Network","Wireless Area Node","Web Access Network","Wide Antenna Node"],
+["MAN stands for…","Metropolitan Area Network","Main Area Network","Mobile Access Node","Multiple Area Network"],
+["Which covers a single home or office?","LAN","WAN","MAN","Global network"],
+["The Internet is an example of a…","WAN","LAN","Single computer","Cable"],
+["Which network covers a city?","MAN","LAN","PAN","Desktop"],
+["PAN means…","Personal Area Network","Public Area Node","Private Access Network","Power Area Network"],
+["Bluetooth between a phone and earbuds is a…","PAN","WAN","MAN","Server"],
+["Which has the largest coverage area?","WAN","LAN","PAN","MAN"],
+["A school computer lab is usually a…","LAN","WAN","MAN","Internet"]],
+19:[["An IP address is…","A unique address of a device on a network","A type of password","A website colour","A mouse model"],
+["IP stands for…","Internet Protocol","Internal Program","Input Port","Image Process"],
+["Which is an IPv4 address?","192.168.1.1","ABC.DEF","1234","hello.world"],
+["How many parts (octets) does an IPv4 address have?","4","2","6","8"],
+["Each IPv4 octet ranges from…","0 to 255","1 to 10","0 to 100","1 to 1000"],
+["IPv6 was created because…","IPv4 addresses were running out","IPv4 was too fast","Routers stopped working","Keyboards changed"],
+["Which is the localhost (loopback) IP?","127.0.0.1","8.8.8.8","192.168.0.5","255.255.255.0"],
+["IP addresses are used to…","Identify and locate devices","Change screen colour","Increase RAM","Print files"],
+["Which command shows IP info on Windows?","ipconfig","ls","chmod","sudo"],
+["IPv6 addresses are written using…","Hexadecimal groups","Only decimal numbers","Only letters","Only binary"]],
+20:[["MAC stands for…","Media Access Control","Main Access Code","Machine Address Cable","Memory Access Chip"],
+["A MAC address identifies…","The network hardware (network card)","The website","The user's age","The password"],
+["A MAC address is usually…","Fixed by the manufacturer","Changed every minute","Same for all devices","Written in Hindi"],
+["A MAC address has how many bits?","48","32","16","128"],
+["Which is a MAC address format?","00:1A:2B:3C:4D:5E","192.168.1.1","www.google.com","8080"],
+["MAC addresses work at the…","Local network level","Website level only","Satellite level only","Browser level"],
+["An IP can change, but a MAC is…","Usually fixed to the hardware","Always changing","The same as IP","Not used"],
+["Which command shows MAC on Windows?","ipconfig /all","cd","mkdir","echo"],
+["Switches use MAC addresses to…","Send data to the correct device on a LAN","Delete data","Increase RAM speed","Print pages"],
+["How many hex pairs are in a MAC address?","6","4","8","2"]]};
+const $=id=>document.getElementById(id);
+let sq="",done=new Set(JSON.parse(localStorage.getItem("cc_done")||"[]")),open=0,order=[];
+function save(){localStorage.setItem("cc_done",JSON.stringify([...done]))}
+function unlock(){if($("pw").value==="kratshackher17"){sessionStorage.setItem("cc_ok","1");$("lock").style.display="none"}else{$("err").textContent="😏 You are a stranger! This is the website of its maker, not yours. Sululu!"}}
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
+if(sessionStorage.getItem("cc_ok"))$("lock").style.display="none";
+function render(){let n=0,h="";SEC.forEach(([s,ts])=>{let r="",d=0;ts.forEach(t=>{n++;const on=done.has(n);if(on)d++;if(sq&&!t.toLowerCase().includes(sq))return;r+=`<div class="row${on?" on":""}" onclick="tap(${n})"><div class="box">${on?"✓":""}</div><span class="n">${n}.</span><span class="t">${t}</span>${Q[n]?"":'<span class="soon">quiz not added yet</span>'}</div>`});if(r)h+=`<h2>${s} <span style="font-weight:400;color:var(--mute)">(${d}/${ts.length})</span></h2>`+r});
+$("list").innerHTML=h||"<p>No topic found.</p>";$("pc").textContent=done.size+" of "+n+" topics completed";$("pb").style.width=done.size/n*100+"%"}
+function tap(n){if(done.has(n)){done.delete(n);save();render();return}
+if(!Q[n]){alert("The quiz for this topic has not been added yet, so it can't be checked.");return}startQuiz(n)}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function name(n){let c=0;for(const[,ts]of SEC)for(const t of ts)if(++c===n)return t}
+function startQuiz(n){open=n;order=shuf(Q[n]).map(q=>({q:q[0],o:shuf(q.slice(1).map((t,i)=>({t,c:i===0})))}));
+let h=`<h2 style="margin-top:0">${n}. ${name(n)}</h2><p>Answer all ${order.length} questions. You need every one right to move on.</p>`;
+order.forEach((x,i)=>{h+=`<div class="q" id="q${i}"><p>${i+1}. ${x.q}</p>`+x.o.map((o,j)=>`<label><input type="radio" name="r${i}" value="${j}"> ${o.t}</label>`).join("")+"</div>"});
+h+=`<div id="res"></div><div class="sub"><button onclick="submitQ()">Submit answers</button><button class="g" onclick="closeQ()">Cancel</button></div>`;
+$("qb").innerHTML=h;$("quiz").style.display="block";$("quiz").scrollTop=0}
+function closeQ(){$("quiz").style.display="none";render()}
+function submitQ(){let wrong=0,left=0;order.forEach((x,i)=>{const s=document.querySelector(`input[name=r${i}]:checked`);if(!s)left++});
+if(left){$("res").innerHTML=`<div class="res f">Please answer all questions (${left} left).</div>`;return}
+order.forEach((x,i)=>{const s=+document.querySelector(`input[name=r${i}]:checked`).value,bad=!x.o[s].c;if(bad)wrong++;$("q"+i).classList.toggle("miss",bad)});
+if(!wrong){done.add(open);save();let b="";if(!paid.has(open)){paid.add(open);localStorage.setItem("cc_paid",JSON.stringify([...paid]));addScore(10);b=" +10 marks!"}$("res").innerHTML=`<div class="res p">All correct! 🎉 You can move on to the next topic.${b}</div>`}
+else{done.delete(open);save();$("res").innerHTML=`<div class="res f">${wrong} wrong. Revise one more time — this topic is unchecked.</div>`}
+document.querySelector("#qb .sub").innerHTML=`<button onclick="closeQ()">Back to checklist</button>`+(wrong?`<button class="g" onclick="startQuiz(open)">Try again</button>`:"");
+$("res").scrollIntoView({behavior:"smooth",block:"center"})}
+let ac,osc,iv,score=+localStorage.getItem("cc_score")||0,paid=new Set(JSON.parse(localStorage.getItem("cc_paid")||"[]"));
+function showScore(){const e=$("score");const rk=score<0?"Cheater 😈":score<40?"Learner 🌱":score<100?"Defender 🛡️":score<200?"Analyst 🔍":"Cyber Queen 👑";e.textContent="Marks: "+score+" — "+rk;e.style.color=score<0?"var(--bad)":"var(--ink)"}
+function addScore(d){score+=d;localStorage.setItem("cc_score",score);showScore()}
+function snd(alarm){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();osc=ac.createOscillator();const g=ac.createGain();g.gain.value=.15;osc.connect(g);g.connect(ac.destination);osc.type="sawtooth";osc.frequency.value=alarm?900:90;osc.start();
+if(alarm){let f=0;iv=setInterval(()=>{osc.frequency.value=f?900:600;f=!f},350)}else setTimeout(stopSnd,1200)}catch(e){}}
+function stopSnd(){try{osc.stop()}catch(e){}clearInterval(iv)}
+function openKey(){const c=+sessionStorage.getItem("cc_key")||0;sessionStorage.setItem("cc_key",c+1);addScore(-5);const first=c===0;
+$("se").textContent=first?"😤😠":"😡🚨";$("sh").textContent=first?"You have to learn, not cheat!":"You came back again? Go and revise!";
+$("sp").textContent="There is no answer key. −5 marks! Your marks: "+score;
+$("sb").textContent=first?"Okay, I will learn":"Okay, going back to study";$("scare").style.display="grid";snd(!first)}
+function endScare(){stopSnd();$("scare").style.display="none"}
+render();showScore();
+let LANG="en",cache={},bad=false,act=0,wq=[];
+const SKIP="script,style,select,.notranslate";
+async function gt(t,l){const k=l+"|"+t;if(cache[k])return cache[k];
+if(act>=6)await new Promise(r=>wq.push(r));act++;
+try{const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl="+l+"&dt=t&q="+encodeURIComponent(t));const d=await r.json();return cache[k]=d[0].map(x=>x[0]).join("")}
+catch(e){bad=true;return t}finally{act--;const r=wq.shift();r&&r()}}
+async function apply(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;
+if(n.__o==null){if(!n.nodeValue.trim())return;n.__o=n.nodeValue}
+const o=n.__o;if(LANG==="en"){n.nodeValue=o;return}
+const m=o.match(/^(\s*)([\s\S]*?)(\s*)$/),l=LANG,t=await gt(m[2],l);if(LANG===l)n.nodeValue=m[1]+t+m[3]}
+function walk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push(w.currentNode);a.forEach(apply)}
+new MutationObserver(ms=>{if(LANG==="en")return;ms.forEach(m=>m.addedNodes.forEach(n=>n.nodeType===3?apply(n):n.nodeType===1&&walk(n)))}).observe(document.body,{childList:true,subtree:true});
+function setLang(c){LANG=c||"en";localStorage.setItem("cc_lang",LANG);bad=false;document.body.dir=(LANG==="ar"||LANG==="ur")?"rtl":"ltr";walk(document.body);
+setTimeout(()=>{if(bad)alert("Could not reach the translator. Check your internet connection and try again.")},3000)}
+const sv=localStorage.getItem("cc_lang");if(sv&&sv!=="en"){$("lang").value=sv;setLang(sv)}
+</script>
+
+</body></html>
