@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Cyber Checklist</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1b1a3a;--paper:#f4f1fb;--card:#fff;--acc:#d63a76;--ok:#17855a;--bad:#c93a32;--mute:#6d6a8a;--line:#dcd7ee}
 @media(prefers-color-scheme:dark){:root{--ink:#ece9ff;--paper:#14132b;--card:#1f1e3d;--acc:#ff6ca0;--ok:#4cd39a;--bad:#ff7a72;--mute:#a19fc4;--line:#37356a}}
@@ -28,12 +29,50 @@ button.g{background:transparent;color:var(--ink)}#err{color:var(--bad);min-heigh
 #scare .e{font-size:6rem;animation:sh .12s infinite}#scare h2{border:0;font-size:1.8rem}#scare button{background:#fff;color:#b00014;border-color:#fff}
 @keyframes sh{0%{transform:translate(6px,-4px) rotate(-4deg)}50%{transform:translate(-6px,4px) rotate(4deg)}100%{transform:translate(6px,-4px) rotate(-4deg)}}
 @media(prefers-reduced-motion:reduce){#scare .e{animation:none}}
+#cake{display:flex;justify-content:center;margin:12px auto;width:160px;cursor:pointer;animation:bob 1s infinite alternate}@keyframes bob{to{transform:translateY(-8px)}}
+.ch{width:80px;height:160px;overflow:hidden;transition:transform .9s}.ci{width:160px;height:160px;font-size:130px;line-height:160px;text-align:center}.ch.r .ci{margin-left:-80px}
+#cake.cut{animation:none}#cake.cut .l{transform:translateX(-50px) rotate(-10deg)}#cake.cut .r{transform:translateX(50px) rotate(10deg)}#cm{text-align:center;font-weight:700}#cm.eh{color:var(--bad);font-size:1.3rem;animation:shk .1s infinite}@keyframes shk{0%{transform:translate(2px,0)}50%{transform:translate(-2px,1px)}100%{transform:translate(2px,0)}}
+#tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+body{position:relative}
+.hid{position:absolute;font-size:20px;opacity:.28;cursor:pointer;z-index:5;transition:opacity .2s,transform .2s;user-select:none}.hid:hover{opacity:1;transform:scale(1.4)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:10px;font-weight:700;z-index:30;display:none;max-width:90%;text-align:center}
 .hd{display:flex;gap:10px;align-items:center}.ak{font-size:.85rem;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)}button.ak{background:transparent}header{flex-wrap:wrap}iframe.skiptranslate{display:none!important}body{top:0!important}.qa{margin:6px 0}.qa b{color:var(--ok)}
+
+/* ===== Playful + professional theme ===== */
+:root{--ink:#f4f1ff;--paper:#0e0b24;--card:#1a1640;--acc:#ff4fa3;--ok:#34d399;--bad:#ff6b6b;--mute:#a9a4d6;--line:#342d6e;--gold:#ffd166}
+body{font-family:Nunito,"Trebuchet MS",Verdana,sans-serif;font-weight:600;color:var(--ink);background:radial-gradient(900px 500px at 8% -8%,#3a1f86 0%,transparent 60%),radial-gradient(800px 480px at 100% 0%,#0f5a66 0%,transparent 55%),#0e0b24;background-attachment:fixed}
+h1,h2{font-family:Fredoka,Nunito,sans-serif}
+header{position:sticky;top:0;z-index:7;background:rgba(14,11,36,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 20px}
+h1{font-size:1.4rem;display:flex;align-items:center;gap:8px}.gt{background:linear-gradient(90deg,#ff4fa3,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent}
+#score{background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:999px;color:var(--gold);font-weight:800;box-shadow:0 0 18px rgba(255,209,102,.15)}
+button{background:linear-gradient(135deg,#ff4fa3,#8b5cf6);border:0;border-radius:12px;color:#fff;box-shadow:0 6px 16px rgba(139,92,246,.35);transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(255,79,163,.4)}button.g{background:transparent;border:1.5px solid var(--line);color:var(--ink);box-shadow:none}
+header .ak{border-color:var(--bad);color:var(--bad)}
+main{max-width:780px}
+.hero{display:flex;flex-direction:column;gap:2px;padding:16px 18px;margin-bottom:14px;border-radius:18px;background:linear-gradient(135deg,rgba(255,79,163,.22),rgba(94,234,212,.14));border:1px solid var(--line)}.hero b{font-family:Fredoka,sans-serif;font-size:1.25rem}.hero span{color:var(--mute)}
+select,#sq{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px}#sq{padding:12px 16px;margin:6px 0 12px;outline:0}#sq:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,79,163,.18)}
+#pc{font-weight:800;font-size:1.05rem}.bar{height:14px;border-radius:99px;background:#241f55;border:1px solid var(--line)}.bar i{background:linear-gradient(90deg,#ff4fa3,#ffd166,#34d399);box-shadow:0 0 14px rgba(255,79,163,.6)}
+#tabs button{border-radius:999px;font-size:.8rem;padding:8px 14px}#tabs button:nth-child(2){background:linear-gradient(135deg,#f59e0b,#ef4444)}#tabs button:nth-child(3){background:linear-gradient(135deg,#06b6d4,#3b82f6)}#tabs button:nth-child(4){background:linear-gradient(135deg,#34d399,#059669)}#tabs button:nth-child(5){background:linear-gradient(135deg,#a78bfa,#6d28d9)}
+h2{font-size:1.1rem;display:flex;align-items:center;gap:8px;margin:28px 0 10px;padding:10px 14px;border:0;border-left:5px solid var(--acc);border-radius:12px;background:linear-gradient(90deg,rgba(255,79,163,.2),transparent)}
+.row{border-radius:14px;padding:12px 14px;border:1px solid var(--line);background:var(--card);transition:transform .15s,border-color .15s,box-shadow .15s;animation:rin .35s both}
+.row:hover{transform:translateX(5px);border-color:var(--acc);box-shadow:0 6px 18px rgba(255,79,163,.18)}
+.box{border:2px solid var(--mute);border-radius:9px;width:26px;height:26px;transition:transform .2s}.row:hover .box{transform:scale(1.1)}
+.row.on{border-left:5px solid var(--ok)}.row.on .box{background:linear-gradient(135deg,#34d399,#10b981);border-color:#34d399;animation:pop .35s}
+.n{color:var(--acc);font-weight:800}.soon{background:rgba(255,255,255,.07);padding:3px 9px;border-radius:99px}
+@keyframes rin{from{opacity:0;transform:translateY(8px)}}@keyframes pop{50%{transform:scale(1.3)}}
+#quiz{backdrop-filter:blur(6px);background:rgba(8,6,22,.78)}.qb{background:#15123a;border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.q{border-radius:14px;background:var(--card)}.q label{padding:8px 10px;border-radius:10px;transition:background .15s}.q label:hover{background:rgba(255,255,255,.06)}.q label:has(input:checked){background:rgba(255,79,163,.2);outline:1.5px solid var(--acc)}
+.q.miss{border-color:var(--bad);box-shadow:0 0 0 3px rgba(255,107,107,.2)}.res{border-radius:14px}.res.p{background:linear-gradient(135deg,#10b981,#059669)}.res.f{background:linear-gradient(135deg,#ef4444,#be123c)}
+#lock{background:radial-gradient(800px 500px at 20% 0%,#3a1f86,transparent 60%),#0e0b24}.lb{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 60px rgba(139,92,246,.3);text-align:center}.bigsh{font-size:3.2rem}
+.lb input[type=password]{background:#0e0b24;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);text-align:center}
+#toast{border-radius:99px;background:var(--card);border:1px solid var(--acc);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.row,.row.on .box{animation:none}}
 </style></head><body>
-<div id="lock"><div class="lb"><h1>Cyber Checklist</h1><p>Enter the password to open.</p>
+<div id="lock"><div class="lb"><div class="bigsh">🛡️</div><h1><span class="gt">Cyber Checklist</span></h1><p>Enter the password to open. 🔐 Chalo, hacker mode ON!</p>
 <input id="pw" type="password" placeholder="Password" autocomplete="off"><p id="err"></p><button onclick="unlock()">Open</button></div></div>
-<header><h1>Cyber Checklist</h1><div class="hd"><b id="score"></b><button class="g ak" onclick="openKey()">Answer key</button></div></header>
-<main><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><b>🌐 Language</b><select id="lang" class="ak notranslate" translate="no" onchange="setLang(this.value)" aria-label="Language"><option value="">English</option><option value="hi">हिन्दी (Hindi)</option><option value="bn">বাংলা (Bengali)</option><option value="mr">मराठी (Marathi)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="pa">ਪੰਜਾਬੀ (Punjabi)</option><option value="ta">தமிழ் (Tamil)</option><option value="te">తెలుగు (Telugu)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="ml">മലയാളം (Malayalam)</option><option value="ur">اردو (Urdu)</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select><small style="color:var(--mute)">Needs internet.</small></div><div id="pc"></div><div class="bar"><i id="pb"></i></div><input id="sq" type="search" placeholder="Search topics…" oninput="sq=this.value.toLowerCase();render()" style="width:100%;margin-bottom:6px;font:inherit;padding:9px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)"><div id="list"></div><p><button class="g ak" onclick="if(confirm('Reset all progress and marks?')){localStorage.clear();sessionStorage.clear();location.reload()}">Reset progress</button></p></main>
+<header><h1><span class="lg">🛡️</span> <span class="gt">Cyber Checklist</span></h1><div class="hd"><b id="score"></b><button class="g ak" onclick="openKey()">Answer key</button></div></header>
+<main><div class="hero"><b>Hey Kratika! 👋</b><span id="hl"></span></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><b>🌐 Language</b><select id="lang" class="ak notranslate" translate="no" onchange="setLang(this.value)" aria-label="Language"><option value="">English</option><option value="hi">हिन्दी (Hindi)</option><option value="bn">বাংলা (Bengali)</option><option value="mr">मराठी (Marathi)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="pa">ਪੰਜਾਬੀ (Punjabi)</option><option value="ta">தமிழ் (Tamil)</option><option value="te">తెలుగు (Telugu)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="ml">മലയാളം (Malayalam)</option><option value="ur">اردو (Urdu)</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select><small style="color:var(--mute)">Needs internet.</small></div><div id="pc"></div><div class="bar"><i id="pb"></i></div><div id="tabs"></div><input id="sq" type="search" placeholder="Search topics…" oninput="sq=this.value.toLowerCase();render()" style="width:100%;margin-bottom:6px;font:inherit;padding:9px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)"><div id="list"></div><p><button class="g ak" onclick="if(confirm('Reset all progress and marks?')){localStorage.clear();sessionStorage.clear();location.reload()}">Reset progress</button></p><p><span id="sec" class="notranslate" style="font-size:14px;opacity:.12;cursor:pointer;margin-left:6px">🐙</span></p></main>
+<div id="toast"></div>
 <div id="scare"><div><div class="e" id="se"></div><h2 id="sh"></h2><p id="sp"></p><button id="sb" onclick="endScare()"></button></div></div>
 <div id="quiz"><div class="qb" id="qb"></div></div>
 <script>
@@ -809,30 +848,82 @@ function tap(n){if(done.has(n)){done.delete(n);save();render();return}
 if(!Q[n]){alert("The quiz for this topic has not been added yet, so it can't be checked.");return}startQuiz(n)}
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function name(n){let c=0;for(const[,ts]of SEC)for(const t of ts)if(++c===n)return t}
-function startQuiz(n){open=n;order=shuf(Q[n]).map(q=>({q:q[0],o:shuf(q.slice(1).map((t,i)=>({t,c:i===0})))}));
+function startQuiz(n){stopCake();open=n;setTimeout(startRand,50);order=shuf(Q[n]).map(q=>({q:q[0],o:shuf(q.slice(1).map((t,i)=>({t,c:i===0})))}));
 let h=`<h2 style="margin-top:0">${n}. ${name(n)}</h2><p>Answer all ${order.length} questions. You need every one right to move on.</p>`;
 order.forEach((x,i)=>{h+=`<div class="q" id="q${i}"><p>${i+1}. ${x.q}</p>`+x.o.map((o,j)=>`<label><input type="radio" name="r${i}" value="${j}"> ${o.t}</label>`).join("")+"</div>"});
 h+=`<div id="res"></div><div class="sub"><button onclick="submitQ()">Submit answers</button><button class="g" onclick="closeQ()">Cancel</button></div>`;
 $("qb").innerHTML=h;$("quiz").style.display="block";$("quiz").scrollTop=0}
-function closeQ(){$("quiz").style.display="none";render()}
+function closeQ(){stopCake();stopRand();$("quiz").style.display="none";render()}
 function submitQ(){let wrong=0,left=0;order.forEach((x,i)=>{const s=document.querySelector(`input[name=r${i}]:checked`);if(!s)left++});
 if(left){$("res").innerHTML=`<div class="res f">Please answer all questions (${left} left).</div>`;return}
-order.forEach((x,i)=>{const s=+document.querySelector(`input[name=r${i}]:checked`).value,bad=!x.o[s].c;if(bad)wrong++;$("q"+i).classList.toggle("miss",bad)});
-if(!wrong){done.add(open);save();let b="";if(!paid.has(open)){paid.add(open);localStorage.setItem("cc_paid",JSON.stringify([...paid]));addScore(10);b=" +10 marks!"}$("res").innerHTML=`<div class="res p">All correct! 🎉 You can move on to the next topic.${b}</div>`}
-else{done.delete(open);save();$("res").innerHTML=`<div class="res f">${wrong} wrong. Revise one more time — this topic is unchecked.</div>`}
+stopRand();order.forEach((x,i)=>{const s=+document.querySelector(`input[name=r${i}]:checked`).value,bad=!x.o[s].c;if(bad)wrong++;$("q"+i).classList.toggle("miss",bad)});
+if(!wrong){done.add(open);save();let b="";if(!paid.has(open)){paid.add(open);localStorage.setItem("cc_paid",JSON.stringify([...paid]));addScore(10);b=" +10 marks!"}$("res").innerHTML=`<div class="res p">All correct! 🎉 You can move on to the next topic.${b}</div>`+cakeHTML();startCake()}
+else{done.delete(open);save();wrongAlarm(wrong);$("res").innerHTML=`<div class="res f">${wrong} wrong. ${RX[wrong-1]} Revise one more time — this topic is unchecked.</div>`}
 document.querySelector("#qb .sub").innerHTML=`<button onclick="closeQ()">Back to checklist</button>`+(wrong?`<button class="g" onclick="startQuiz(open)">Try again</button>`:"");
 $("res").scrollIntoView({behavior:"smooth",block:"center"})}
 let ac,osc,iv,score=+localStorage.getItem("cc_score")||0,paid=new Set(JSON.parse(localStorage.getItem("cc_paid")||"[]"));
-function showScore(){const e=$("score");const rk=score<0?"Cheater 😈":score<40?"Learner 🌱":score<100?"Defender 🛡️":score<200?"Analyst 🔍":"Cyber Queen 👑";e.textContent="Marks: "+score+" — "+rk;e.style.color=score<0?"var(--bad)":"var(--ink)"}
+function showScore(){const e=$("score");const rk=score<0?"Cheater 😈":score<40?"Learner 🌱":score<100?"Defender 🛡️":score<200?"Analyst 🔍":score<1000?"Cyber Queen 👑":"Cyber Legend 🌌";e.textContent="Marks: "+score+" — "+rk;e.style.color=score<0?"var(--bad)":"var(--ink)"}
 function addScore(d){score+=d;localStorage.setItem("cc_score",score);showScore()}
 function snd(alarm){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();osc=ac.createOscillator();const g=ac.createGain();g.gain.value=.15;osc.connect(g);g.connect(ac.destination);osc.type="sawtooth";osc.frequency.value=alarm?900:90;osc.start();
 if(alarm){let f=0;iv=setInterval(()=>{osc.frequency.value=f?900:600;f=!f},350)}else setTimeout(stopSnd,1200)}catch(e){}}
 function stopSnd(){try{osc.stop()}catch(e){}clearInterval(iv)}
+const CAKE_SRC="";let ckT,ckI;
+function cakeHTML(){const c=CAKE_SRC?`<img src="${CAKE_SRC}" alt="cake" style="width:160px;height:160px;object-fit:contain">`:"🎂";return `<div id="cake" onclick="cutCake()"><div class="ch l"><div class="ci">${c}</div></div><div class="ch r"><div class="ci">${c}</div></div></div><p id="cm"></p>`}
+function stopCake(){clearTimeout(ckT);clearInterval(ckI)}
+function startCake(){stopCake();try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}
+ckT=setTimeout(()=>{const m=$("cm");if(m){m.className="eh";m.textContent="EH EH EH EH EHHHHHHH! 😱👻 Cake ko touch karo!"}
+const go=()=>{try{let t=ac.currentTime;const mk=(type,f,d,v)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)};
+for(let k=0;k<4;k++){mk("sawtooth",466,.14,.16);mk("square",659,.14,.08);t+=.22}
+const o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();o.type="sawtooth";o.frequency.setValueAtTime(300,t);o.frequency.exponentialRampToValueAtTime(1100,t+1.3);l.frequency.value=8;lg.gain.value=45;l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(.2,t);g.gain.linearRampToValueAtTime(0,t+1.4);o.connect(g);g.connect(ac.destination);o.start(t);l.start(t);o.stop(t+1.4);l.stop(t+1.4)}catch(e){}};
+go();ckI=setInterval(go,3200)},3000)}
+function cutCake(){const c=$("cake");if(!c||c.classList.contains("cut"))return;stopCake();c.classList.add("cut");$("cm").className="";$("cm").textContent="Dekh kya rahi ho? Dusre topic pe jao, padhai mein dhyan do! 😜🍰"}
+let pkT,qT,qCount=0;
+function stab(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();const t=ac.currentTime;
+[["sawtooth",.22],["square",.1]].forEach(([ty,v],k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.setValueAtTime(k?260:180,t);o.frequency.exponentialRampToValueAtTime(k?980:700,t+.5);g.gain.setValueAtTime(v,t);g.gain.linearRampToValueAtTime(0,t+.6);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.6)})}catch(e){}}
+function showScare(e,h,p,b,snd){$("se").textContent=e;$("sh").textContent=h;$("sp").textContent=p;$("sb").textContent=b;$("sb").style.display="";$("scare").style.display="grid";if(snd)stab()}
+const TABS=[["🎁 Free +100 Marks",["🎉","+100 marks mil gaye!","Badhai ho Kratika!"],["🤣","APRIL FOOL!","Kuch nahi mila. Jao padhai karo! 😜"]],
+["🔥 Secret Hack",["😎","Hacking started...","Loading secret answers..."],["👹","BOOO!!","Cheating karne chali thi? 😤"]],
+["💎 Easy Mode",["😌","Easy mode ON","Ab sab sawal aasan honge..."],["😈","HARD MODE ON","Ab sawal aur mushkil! 😂"]],
+["🏆 Rank Up",["👑","Cyber Queen → Cyber Empress","Naya rank mil gaya!"],["😝","Haha mazak tha","Rank wahi ka wahi! Padhai karo."]],
+["🔇 Mute",["🔇","Sound band ho gayi","Ab shaanti hai..."],["📢","EH EH EH EHHHH!","Mute nahi hua 😈"]]];
+function prank(i){const T=TABS[i];clearTimeout(pkT);showScare(T[1][0],T[1][1],T[1][2],"",false);$("scare").style.background="#1b6b4a";$("sb").style.display="none";
+pkT=setTimeout(()=>{$("scare").style.background="";showScare(T[2][0],T[2][1],T[2][2],"Okay 😅",true)},1800)}
+function buildTabs(){$("tabs").innerHTML=TABS.map((t,i)=>`<button class="g ak" onclick="prank(${i})">${t[0]}</button>`).join("")}
+buildTabs();$("hl").textContent=["Ek topic, ek quiz, +10 marks. Chalo, ye mazedar hai! 🎯","Hacker nahi, defender banna hai! 🛡️","Aaj ek topic aur jeet lo! 🚀","Cybersecurity ek superpower hai 🦸‍♀️","Padhai + thoda masti = perfect combo 😎"][Math.random()*5|0];
+function randScare(){const r=[["👻","BOO!","Dar gayi? 😝"],["😱","EH!!","Peeche dekho!"],["🧟","Dhyan se padho!","Time nahi hai! ⏰"],["🚨","ALERT!","Koi cheating kar raha hai! 👀"]][Math.random()*4|0];
+clearTimeout(pkT);showScare(r[0],r[1],r[2],"Okay 😅",true);pkT=setTimeout(endScare,1700)}
+function stopRand(){clearTimeout(qT)}
+function startRand(){stopRand();qCount=0;const nx=()=>{qT=setTimeout(()=>{if($("quiz").style.display==="block"&&qCount<3){qCount++;if($("scare").style.display!=="grid")randScare();nx()}},6000+Math.random()*9000)};nx()}
+$("qb").addEventListener("change",e=>{if(e.target.type==="radio"&&Math.random()<.08&&$("scare").style.display!=="grid")randScare()});
+let tT;
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(tT);tT=setTimeout(()=>{e.style.display="none"},2800)}
+function tone(d){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+o.type=d<0?"sawtooth":"sine";o.frequency.setValueAtTime(d<0?300:400,t);o.frequency.exponentialRampToValueAtTime(d<0?90:d>0?900:500,t+.3);g.gain.setValueAtTime(.12,t);g.gain.linearRampToValueAtTime(0,t+.35);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.35)}catch(e){}}
+const HE=["🍀","🦄","🐞","🌟","🍄","🧿","🪙","🎈","🐸","🔮","🦋","🍩"];
+const HO=[["🍀 Lucky! +50 marks",()=>50],["🌟 Star bonus! +20 marks",()=>20],["💎 JACKPOT! +150 marks, rank upar!",()=>150],["🪙 Chhota sikka! +10 marks",()=>10],
+["🐍 Saanp ne kaat liya! −20 marks",()=>-20],["☠️ Bomb! −50 marks",()=>-50],["🕳️ Gaddhe mein gir gayi! Marks seedha 0 par",()=>Math.min(score,0)-score],["😈 Rank bahut neeche! Marks −30 par",()=>Math.min(score,-30)-score],["🎭 Kuch nahi hua… mazak tha 😜",()=>0]];
+function spawnOne(){const e=document.createElement("span");e.className="hid notranslate";e.textContent=HE[Math.random()*HE.length|0];
+const h=Math.max(document.body.scrollHeight,innerHeight);e.style.left=(2+Math.random()*94)+"%";e.style.top=(70+Math.random()*(h-110))+"px";
+e.onclick=()=>{const o=HO[Math.random()*HO.length|0],d=o[1]();if(d)addScore(d);tone(d);toast(o[0]+" (Marks: "+score+")");e.remove();setTimeout(spawnOne,8000)};document.body.appendChild(e)}
+function spawnHidden(){document.querySelectorAll(".hid").forEach(x=>x.remove());for(let i=0;i<6;i++)spawnOne()}
+spawnHidden();setInterval(spawnHidden,25000);
+function placeSec(){const e=$("sec"),h=Math.max(document.body.scrollHeight,innerHeight);e.style.position="absolute";e.style.zIndex=5;e.style.fontSize="30px";e.style.opacity=".2";e.style.left=(2+Math.random()*94)+"%";e.style.top=(70+Math.random()*(h-120))+"px"}
+$("sec").onclick=()=>{addScore(5000);tone(1);toast("🎉 SECRET KHAZANA! +5000 points! 🏆 (Marks: "+score+")");placeSec()};placeSec();
+function octoBurst(){for(let i=0;i<4;i++){const e=document.createElement("span");e.textContent="🐙";e.className="notranslate";
+e.style.cssText="position:fixed;left:"+Math.random()*96+"vw;top:"+Math.random()*92+"vh;font-size:"+(20+Math.random()*40)+"px;pointer-events:auto;cursor:pointer;touch-action:manipulation;user-select:none;z-index:6";
+e.addEventListener("pointerdown",()=>{if(e.dataset.hit)return;e.dataset.hit=1;addScore(100);tone(1);e.textContent="+100";e.style.color="var(--ok)";e.style.fontWeight="700";e.style.pointerEvents="none";setTimeout(()=>e.remove(),500)});
+document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}}
+setInterval(()=>{if(score>60000&&!document.hidden&&!matchMedia("(prefers-reduced-motion: reduce)").matches)octoBurst()},250);
+const RX=["ARRE ARRE! Sirf ek galti? 😤 Dhyan kahan tha?","DO GALAT?! 😠 Itne aasan sawal the, Kratika!","TEEN GALAT?! 😡 Padhai kar rahi thi ya phone chala rahi thi?","CHAR GALAT?! 🤨 Itni lapparwahi nahi chalegi!","PAANCH GALAT?! 😤 Notes kholo, abhi, isi waqt!","CHHE GALAT?! 😠 Kya hua hai tumhe? Shuru se padho!","SAAT GALAT?! 😡 Sab kuch bhool gayi kya?!","AATH GALAT?! 🤯 Aise nahi chalega, Kratika!","NAU GALAT?! 😱 Ek hi sahi?! Mehnat kahan gayi?!","DASON GALAT?! 😡 Tumne padha bhi tha ya nahi?! Answer key ki taraf dekhna bhi mat! 🚫"];
+function wrongAlarm(n){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();
+const types=["sine","sine","triangle","triangle","square","square","sawtooth","sawtooth","sawtooth","sawtooth"],vol=Math.min(.04+n*.028,.3),base=280+n*55,beeps=Math.min(n+1,8),step=n<5?.45:.3;
+for(let i=0;i<beeps;i++){const o=ac.createOscillator(),g=ac.createGain(),st=ac.currentTime+i*step;o.type=types[n-1];o.frequency.value=(n>=5&&i%2)?base*1.35:base;
+g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(vol,st+.03);g.gain.linearRampToValueAtTime(0,st+step*.85);o.connect(g);g.connect(ac.destination);o.start(st);o.stop(st+step)}}catch(e){}}
 function openKey(){const c=+sessionStorage.getItem("cc_key")||0;sessionStorage.setItem("cc_key",c+1);addScore(-5);const first=c===0;
 $("se").textContent=first?"😤😠":"😡🚨";$("sh").textContent=first?"You have to learn, not cheat!":"You came back again? Go and revise!";
 $("sp").textContent="There is no answer key. −5 marks! Your marks: "+score;
 $("sb").textContent=first?"Okay, I will learn":"Okay, going back to study";$("scare").style.display="grid";snd(!first)}
-function endScare(){stopSnd();$("scare").style.display="none"}
+function endScare(){stopSnd();clearTimeout(pkT);$("scare").style.display="none";$("scare").style.background="";$("sb").style.display=""}
 render();showScore();
 let LANG="en",cache={},bad=false,act=0,wq=[];
 const SKIP="script,style,select,.notranslate";
