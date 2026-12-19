@@ -34,7 +34,7 @@ button.g{background:transparent;color:var(--ink)}#err{color:var(--bad);min-heigh
 #cake.cut{animation:none}#cake.cut .l{transform:translateX(-50px) rotate(-10deg)}#cake.cut .r{transform:translateX(50px) rotate(10deg)}#cm{text-align:center;font-weight:700}#cm.eh{color:var(--bad);font-size:1.3rem;animation:shk .1s infinite}@keyframes shk{0%{transform:translate(2px,0)}50%{transform:translate(-2px,1px)}100%{transform:translate(2px,0)}}
 #tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
 body{position:relative}
-.hid{position:absolute;font-size:20px;opacity:.28;cursor:pointer;z-index:5;transition:opacity .2s,transform .2s;user-select:none}.hid:hover{opacity:1;transform:scale(1.4)}
+
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:10px;font-weight:700;z-index:30;display:none;max-width:90%;text-align:center}
 .hd{display:flex;gap:10px;align-items:center}.ak{font-size:.85rem;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)}button.ak{background:transparent}header{flex-wrap:wrap}iframe.skiptranslate{display:none!important}body{top:0!important}.qa{margin:6px 0}.qa b{color:var(--ok)}
 
@@ -67,13 +67,29 @@ h2{font-size:1.1rem;display:flex;align-items:center;gap:8px;margin:28px 0 10px;p
 .lb input[type=password]{background:#0e0b24;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);text-align:center}
 #toast{border-radius:99px;background:var(--card);border:1px solid var(--acc);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.row,.row.on .box{animation:none}}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tabs button{background:var(--card);color:var(--ink);border-radius:999px;transition:transform .15s}.tabs button:hover{transform:translateY(-3px) rotate(-2deg)}.tabs button.on{background:var(--acc);color:#fff}
+.card{background:var(--card);border:2px dashed var(--acc);border-radius:14px;padding:16px;margin-bottom:14px}.card h3{margin:0 0 8px}.card input[type=text]{width:100%;padding:10px;border:2px solid var(--ink);border-radius:8px;font:inherit;background:var(--paper);color:var(--ink);margin:6px 0}
+#arena{position:relative;height:180px;background:var(--paper);border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin-top:8px}#bug{position:absolute;font-size:2rem;cursor:pointer;border:0;background:none;padding:0}
+#boo{position:fixed;inset:0;background:#000;color:#fff;display:none;place-items:center;text-align:center;z-index:30}#boo.on{display:grid}#bf{font-size:9rem;animation:zm .35s ease-out}@keyframes zm{from{transform:scale(.2)}to{transform:scale(1.15)}}
 </style></head><body>
 <div id="lock"><div class="lb"><div class="bigsh">🛡️</div><h1><span class="gt">Cyber Checklist</span></h1><p>Enter the password to open. 🔐 Chalo, hacker mode ON!</p>
 <input id="pw" type="password" placeholder="Password" autocomplete="off"><p id="err"></p><button onclick="unlock()">Open</button></div></div>
 <header><h1><span class="lg">🛡️</span> <span class="gt">Cyber Checklist</span></h1><div class="hd"><b id="score"></b><button class="g ak" onclick="openKey()">Answer key</button></div></header>
-<main><div class="hero"><b>Hey Kratika! 👋</b><span id="hl"></span></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><b>🌐 Language</b><select id="lang" class="ak notranslate" translate="no" onchange="setLang(this.value)" aria-label="Language"><option value="">English</option><option value="hi">हिन्दी (Hindi)</option><option value="bn">বাংলা (Bengali)</option><option value="mr">मराठी (Marathi)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="pa">ਪੰਜਾਬੀ (Punjabi)</option><option value="ta">தமிழ் (Tamil)</option><option value="te">తెలుగు (Telugu)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="ml">മലയാളം (Malayalam)</option><option value="ur">اردو (Urdu)</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select><small style="color:var(--mute)">Needs internet.</small></div><div id="pc"></div><div class="bar"><i id="pb"></i></div><div id="tabs"></div><input id="sq" type="search" placeholder="Search topics…" oninput="sq=this.value.toLowerCase();render()" style="width:100%;margin-bottom:6px;font:inherit;padding:9px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)"><div id="list"></div><p><button class="g ak" onclick="if(confirm('Reset all progress and marks?')){localStorage.clear();sessionStorage.clear();location.reload()}">Reset progress</button></p><p><span id="sec" class="notranslate" style="font-size:14px;opacity:.12;cursor:pointer;margin-left:6px">🐙</span></p></main>
+<main><div class="tabs"><button id="tb-check" class="on" onclick="tab('check')">📋 Checklist</button><button id="tb-game" onclick="tab('game')">🎮 Game Hub</button><button id="tb-fun" onclick="tab('fun')">🤪 Fun Zone</button><button id="tb-mys" onclick="tab('mys')">🎁 Mystery</button></div><div id="t-check"><div class="hero"><b>Hey Kratika! 👋</b><span id="hl"></span></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><b>🌐 Language</b><select id="lang" class="ak notranslate" translate="no" onchange="setLang(this.value)" aria-label="Language"><option value="">English</option><option value="hi">हिन्दी (Hindi)</option><option value="bn">বাংলা (Bengali)</option><option value="mr">मराठी (Marathi)</option><option value="gu">ગુજરાતી (Gujarati)</option><option value="pa">ਪੰਜਾਬੀ (Punjabi)</option><option value="ta">தமிழ் (Tamil)</option><option value="te">తెలుగు (Telugu)</option><option value="kn">ಕನ್ನಡ (Kannada)</option><option value="ml">മലയാളം (Malayalam)</option><option value="ur">اردو (Urdu)</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select><small style="color:var(--mute)">Needs internet.</small></div><div id="pc"></div><div class="bar"><i id="pb"></i></div><div id="tabs"></div><input id="sq" type="search" placeholder="Search topics…" oninput="sq=this.value.toLowerCase();render()" style="width:100%;margin-bottom:6px;font:inherit;padding:9px;border:2px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink)"><div id="list"></div><p><button class="g ak" onclick="if(confirm('Reset all progress and marks?')){localStorage.clear();sessionStorage.clear();location.reload()}">Reset progress</button></p></div>
+<div id="t-game" hidden><div class="card"><h3>🎮 Game Hub</h3><p>Apne Game Hub ka link yahan paste karo, aur ek click mein khul jayega.</p><input type="text" id="ghl" placeholder="https://..." class="notranslate"><button onclick="openGH()">Save and open 🚀</button></div></div>
+<div id="t-fun" hidden>
+<div class="card"><h3>😂 Cyber Joke</h3><p id="jk">Button dabao, joke aayega!</p><button onclick="joke()">Joke sunao</button></div>
+<div class="card"><h3>😎 Hacker Name Generator</h3><input type="text" id="hn" placeholder="Apna naam likho" class="notranslate"><p id="hr"></p><button onclick="hname()">Mera hacker naam batao</button></div>
+<div class="card"><h3>🎲 Dare Roller</h3><p id="dr">Kya dare milega?</p><button onclick="dare()">Dare do!</button></div>
+<div class="card"><h3>🐛 Catch the Bug (10 sec)</h3><button onclick="bugStart()">Start</button> <b id="bl"></b> <b id="bs"></b><div id="arena"><button id="bug" hidden onclick="bugHit()">🐛</button></div></div>
+</div>
+<div id="t-mys" hidden><div class="card"><h3>🎁 Mystery Box</h3><p>Sirf bahut himmat wale hi dabana... 😏</p>
+<p><button onclick="prank(0)">🎁 Free 100 Marks</button> <button onclick="prank(1)">🔑 Secret Answer Key</button> <button onclick="prank(2)">🍫 Free Chocolate</button></p><p id="pk" style="font-weight:700"></p></div></div>
+</main>
 <div id="toast"></div>
 <div id="scare"><div><div class="e" id="se"></div><h2 id="sh"></h2><p id="sp"></p><button id="sb" onclick="endScare()"></button></div></div>
+<div id="boo" onclick="hideBoo()"><div><div id="bf">👻</div><h2 id="bt">BOO!</h2></div></div>
 <div id="quiz"><div class="qb" id="qb"></div></div>
 <script>
 const SEC=[["1. Computer Fundamentals",["Introduction to Computers","Hardware and Software","Operating Systems","Files and File Systems","Command-Line Basics","Windows and Linux Fundamentals","Users, Accounts and Permissions","How Computers Communicate"]],
@@ -853,7 +869,7 @@ let h=`<h2 style="margin-top:0">${n}. ${name(n)}</h2><p>Answer all ${order.lengt
 order.forEach((x,i)=>{h+=`<div class="q" id="q${i}"><p>${i+1}. ${x.q}</p>`+x.o.map((o,j)=>`<label><input type="radio" name="r${i}" value="${j}"> ${o.t}</label>`).join("")+"</div>"});
 h+=`<div id="res"></div><div class="sub"><button onclick="submitQ()">Submit answers</button><button class="g" onclick="closeQ()">Cancel</button></div>`;
 $("qb").innerHTML=h;$("quiz").style.display="block";$("quiz").scrollTop=0}
-function closeQ(){stopCake();stopRand();$("quiz").style.display="none";render()}
+function closeQ(){stopCake();clearTimeout(booT);stopRand();$("quiz").style.display="none";render()}
 function submitQ(){let wrong=0,left=0;order.forEach((x,i)=>{const s=document.querySelector(`input[name=r${i}]:checked`);if(!s)left++});
 if(left){$("res").innerHTML=`<div class="res f">Please answer all questions (${left} left).</div>`;return}
 stopRand();order.forEach((x,i)=>{const s=+document.querySelector(`input[name=r${i}]:checked`).value,bad=!x.o[s].c;if(bad)wrong++;$("q"+i).classList.toggle("miss",bad)});
@@ -899,21 +915,23 @@ let tT;
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(tT);tT=setTimeout(()=>{e.style.display="none"},2800)}
 function tone(d){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
 o.type=d<0?"sawtooth":"sine";o.frequency.setValueAtTime(d<0?300:400,t);o.frequency.exponentialRampToValueAtTime(d<0?90:d>0?900:500,t+.3);g.gain.setValueAtTime(.12,t);g.gain.linearRampToValueAtTime(0,t+.35);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.35)}catch(e){}}
-const HE=["🍀","🦄","🐞","🌟","🍄","🧿","🪙","🎈","🐸","🔮","🦋","🍩"];
-const HO=[["🍀 Lucky! +50 marks",()=>50],["🌟 Star bonus! +20 marks",()=>20],["💎 JACKPOT! +150 marks, rank upar!",()=>150],["🪙 Chhota sikka! +10 marks",()=>10],
-["🐍 Saanp ne kaat liya! −20 marks",()=>-20],["☠️ Bomb! −50 marks",()=>-50],["🕳️ Gaddhe mein gir gayi! Marks seedha 0 par",()=>Math.min(score,0)-score],["😈 Rank bahut neeche! Marks −30 par",()=>Math.min(score,-30)-score],["🎭 Kuch nahi hua… mazak tha 😜",()=>0]];
-function spawnOne(){const e=document.createElement("span");e.className="hid notranslate";e.textContent=HE[Math.random()*HE.length|0];
-const h=Math.max(document.body.scrollHeight,innerHeight);e.style.left=(2+Math.random()*94)+"%";e.style.top=(70+Math.random()*(h-110))+"px";
-e.onclick=()=>{const o=HO[Math.random()*HO.length|0],d=o[1]();if(d)addScore(d);tone(d);toast(o[0]+" (Marks: "+score+")");e.remove();setTimeout(spawnOne,8000)};document.body.appendChild(e)}
-function spawnHidden(){document.querySelectorAll(".hid").forEach(x=>x.remove());for(let i=0;i<6;i++)spawnOne()}
-spawnHidden();setInterval(spawnHidden,25000);
-function placeSec(){const e=$("sec"),h=Math.max(document.body.scrollHeight,innerHeight);e.style.position="absolute";e.style.zIndex=5;e.style.fontSize="30px";e.style.opacity=".2";e.style.left=(2+Math.random()*94)+"%";e.style.top=(70+Math.random()*(h-120))+"px"}
-$("sec").onclick=()=>{addScore(5000);tone(1);toast("🎉 SECRET KHAZANA! +5000 points! 🏆 (Marks: "+score+")");placeSec()};placeSec();
-function octoBurst(){for(let i=0;i<4;i++){const e=document.createElement("span");e.textContent="🐙";e.className="notranslate";
-e.style.cssText="position:fixed;left:"+Math.random()*96+"vw;top:"+Math.random()*92+"vh;font-size:"+(20+Math.random()*40)+"px;pointer-events:auto;cursor:pointer;touch-action:manipulation;user-select:none;z-index:6";
-e.addEventListener("pointerdown",()=>{if(e.dataset.hit)return;e.dataset.hit=1;addScore(100);tone(1);e.textContent="+100";e.style.color="var(--ok)";e.style.fontWeight="700";e.style.pointerEvents="none";setTimeout(()=>e.remove(),500)});
-document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}}
-setInterval(()=>{if(score>60000&&!document.hidden&&!matchMedia("(prefers-reduced-motion: reduce)").matches)octoBurst()},250);
+let booT,bh,bg=0,bt=0;
+const AC=window.AudioContext||window.webkitAudioContext,pick=a=>a[Math.random()*a.length|0];
+function boo(){$("bf").textContent=pick(["👻","😱","💀","🤡","👹"]);$("bt").textContent=pick(["BOO! 👻","PAKAD LIYA! 😜","Dhyan se padho!","HAAAA! 😈"]);$("boo").classList.add("on");
+try{ac=ac||new AC();if(ac.state==="suspended")ac.resume();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type="sawtooth";o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(180,t+.6);g.gain.setValueAtTime(.22,t);g.gain.linearRampToValueAtTime(0,t+.7);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.7)}catch(e){}
+clearTimeout(bh);bh=setTimeout(hideBoo,1600)}
+function hideBoo(){$("boo").classList.remove("on")}
+function randBoo(){if($("quiz").style.display==="block"&&!$("res").innerHTML){boo();if(Math.random()<.5)booT=setTimeout(randBoo,10000+Math.random()*15000)}}
+function tab(n){["check","game","fun","mys"].forEach(x=>{$("t-"+x).hidden=x!==n;$("tb-"+x).classList.toggle("on",x===n)})}
+function openGH(){const v=$("ghl").value.trim();if(!/^https?:\/\//.test(v)){alert("Link http:// ya https:// se shuru hona chahiye");return}localStorage.setItem("cc_gh",v);window.open(v,"_blank","noopener")}
+$("ghl").value=localStorage.getItem("cc_gh")||"";
+function joke(){$("jk").textContent=pick(["Computer ko thand kyun lagi? Kyunki uski Windows khuli thi! 🪟","Hacker ka favourite khana? Phishing curry aur cookies! 🍪🎣","Firewall bola: 'Tu andar nahi aa sakta, tera naam list mein nahi hai!' 🔥🚫","Antivirus ko bukhar kyun hua? Usne bahut saare viruses pakad liye! 🤒","Linux wale ne kaha: 'sudo mujhe chai pila do!' ☕","Battu ne password banaya 123456... Firewall bola: 'Ye kya hai?!' 😱","Trojan horse bola: 'Main toh bas ek gift hoon!' 🎁🐴"])}
+function hname(){const n=$("hn").value.trim()||"Battu";$("hr").textContent="Tumhara hacker naam: "+n+" the "+pick(["Ninja","Turbo","Shadow","Glitter","Quantum","Pixel"])+" "+pick(["Packet","Firewall","Cookie","Router","Byte","Proxy"])+" 😎"}
+function dare(){$("dr").textContent=pick(["Dost ko bolo: 'Main Cyber Queen hoon!' 👑","30 second robot ki tarah chalo 🤖","Pani piyo aur 5 deep breaths lo 💧","Apna desk saaf karo, security starts at home! 🧹","Kisi ek ko 'MFA on karo' tip do 🔐","Ek funny hacker pose banao aur selfie lo 🕶️"])}
+function bugMove(){const b=$("bug");b.style.left=Math.random()*85+"%";b.style.top=Math.random()*75+"%"}
+function bugHit(){bg++;$("bs").textContent="Score: "+bg;bugMove()}
+function bugStart(){bg=0;$("bs").textContent="Score: 0";$("bug").hidden=false;bugMove();clearInterval(bt);let l=10;$("bl").textContent=l+"s";bt=setInterval(()=>{l--;$("bl").textContent=l+"s";if(l<=0){clearInterval(bt);$("bug").hidden=true;$("bs").textContent="Time up! Score: "+bg+(bg>=10?" 🏆 Pro hacker!":" 😄")}},1000)}
+function prank(k){const p=$("pk");let c=0;p.textContent="Unlocking... 🔓 0%";const iv=setInterval(()=>{c+=20;p.textContent="Unlocking... 🔓 "+c+"%";if(c>=100){clearInterval(iv);boo();p.textContent=["APRIL FOOL! 😜 Free marks nahi milte, quiz do aur kamao! 💪","Secret answer key? Pakdi gayi! 😈 −5 marks!","🍫 Chocolate virtual hai, imagination mein kha lo! 😋"][k];if(k===1){addScore(-5);wrongAlarm(2)}}},400)}
 const RX=["ARRE ARRE! Sirf ek galti? 😤 Dhyan kahan tha?","DO GALAT?! 😠 Itne aasan sawal the, Kratika!","TEEN GALAT?! 😡 Padhai kar rahi thi ya phone chala rahi thi?","CHAR GALAT?! 🤨 Itni lapparwahi nahi chalegi!","PAANCH GALAT?! 😤 Notes kholo, abhi, isi waqt!","CHHE GALAT?! 😠 Kya hua hai tumhe? Shuru se padho!","SAAT GALAT?! 😡 Sab kuch bhool gayi kya?!","AATH GALAT?! 🤯 Aise nahi chalega, Kratika!","NAU GALAT?! 😱 Ek hi sahi?! Mehnat kahan gayi?!","DASON GALAT?! 😡 Tumne padha bhi tha ya nahi?! Answer key ki taraf dekhna bhi mat! 🚫"];
 function wrongAlarm(n){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();
 const types=["sine","sine","triangle","triangle","square","square","sawtooth","sawtooth","sawtooth","sawtooth"],vol=Math.min(.04+n*.028,.3),base=280+n*55,beeps=Math.min(n+1,8),step=n<5?.45:.3;
